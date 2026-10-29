@@ -41,6 +41,65 @@ html {
     align-items: baseline;          
 }
 
+/* Collapsible Category Sections */
+.category-collapse {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.category-summary {
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    padding: 0.25rem 0;
+}
+
+.category-summary::-webkit-details-marker {
+    display: none;
+}
+
+.category-title {
+    font-family: "Google Sans Code", monospace;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.category-title::before {
+    content: "▶";
+    font-size: 0.75rem;
+    display: inline-block;
+    transition: transform 0.2s ease;
+    color: var(--pico-color-pumpkin-500);
+}
+
+.category-collapse[open] > .category-summary .category-title::before {
+    transform: rotate(90deg);
+}
+
+/* Remove default Pico chevron arrow which floats right */
+.category-summary::after {
+    display: none !important;
+}
+
+.category-count {
+    font-size: 0.9rem;
+    font-weight: normal;
+    color: var(--pico-muted-color);
+}
+
+.jump-top-link {
+    color: var(--pico-muted-color);
+    transition: color 0.2s ease;
+}
+
+.jump-top-link:hover {
+    color: var(--pico-color-pumpkin-500);
+}
+
 .center-button {
     text-align: center; 
     margin-left: auto;
