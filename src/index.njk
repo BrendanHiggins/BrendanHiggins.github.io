@@ -39,7 +39,7 @@ title: Home
         <ul class="inline-tags"> {% for tag, posts in collections %}
             {% if tag not in ignoreTags %}
             <li>
-                <a href="#category-{{ tag | slugify }}">{{ tag | capitalize }}</a>
+                <a href="#category-{{ tag | slugify }}" onclick="openCategory('category-{{ tag | slugify }}')">{{ tag | capitalize }}</a>
                 <span>({{ posts | length }})</span>
             </li>
             {% endif %}
@@ -48,14 +48,15 @@ title: Home
     <hr/>
     {% for tag, posts in collections %}
         {% if tag not in ignoreTags %}
-            <section id="category-{{ tag | slugify }}">
-                <h4 class="post-header">{{ tag | upper }} 
-                    <small><a data-tooltip="Jump to Top" data-placement="bottom" href="#top" class="no-bottom-margin"><i class="fa-solid fa-arrow-turn-up"></i></a></small>
-                </h4>
+            <details id="category-{{ tag | slugify }}" class="category-collapse" open>
+                <summary class="post-header category-summary">
+                    <span class="category-title">{{ tag | upper }} <small class="category-count">({{ posts | length }})</small></span>
+                    <small><a data-tooltip="Jump to Top" data-placement="bottom" href="#top" class="no-bottom-margin jump-top-link" onclick="event.stopPropagation();"><i class="fa-solid fa-arrow-turn-up"></i></a></small>
+                </summary>
                 {% for post in posts | reverse %}
                     <article>
                         <header class="post-header">
-                            <h5 class="no-bottom-margin "><a href="{{ post.url }}">{{ post.data.title }}</a></h5>
+                            <h5 class="no-bottom-margin"><a href="{{ post.url }}">{{ post.data.title }}</a></h5>
                             <small class="no-bottom-margin">{{ post.date | formatDate }}</small>
                         </header>
                         {% if post.data.description %}
@@ -63,11 +64,20 @@ title: Home
                         {% endif %}
                     </article>
                 {% endfor %}
-            </section>
+            </details>
         <hr/>
         {% endif %}
     {% endfor %}
 </section>
+
+<script>
+    function openCategory(id) {
+        const el = document.getElementById(id);
+        if (el && el.tagName.toLowerCase() === 'details') {
+            el.open = true;
+        }
+    }
+</script>
 
 <a href="#top" role="button" class="secondary outline center-button no-bottom-margin">
     Jump to Top <i class="fa-solid fa-arrow-turn-up"></i>
