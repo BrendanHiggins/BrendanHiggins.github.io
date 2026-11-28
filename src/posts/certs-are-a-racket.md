@@ -50,6 +50,7 @@ I have degrees, lots (expired) certs, and over ten years of experience.
 
 Who really cares about an active CISSP?
 
+* GIAC AI Security Automation Engineer (GASAE) [2026]
 * GIAC Python Coder (GPYC) [2025]
 * GIAC Cloud Threat Detection (GCTD) [2023]
 * CompTIA - PenTest+ [2022]
