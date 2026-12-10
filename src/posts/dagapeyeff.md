@@ -1,5 +1,5 @@
 ---
-title: "The 85+ Year Old CTF: D'Agapeyeff Cipher"
+title: "D'Agapeyeff Cipher: The 85+ Year Old CTF"
 description: "I've been reading the dictionary in my free time...?"
 date: 2021-09-10
 tags: Cyber
