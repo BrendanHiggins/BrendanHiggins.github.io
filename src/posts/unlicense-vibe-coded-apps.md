@@ -8,7 +8,7 @@ layout: posts.njk
 
 Over the last year or so, I've published a handful of small utilities and apps on GitHub. Things like [CodeNode](https://brendanhiggins.dev/code-node/), [BulletBook](https://github.com/BrendanHiggins/BulletBookApp), [Game Dev Toolkit](https://github.com/BrendanHiggins/game_dev_toolkit), and [Kerning](https://github.com/BrendanHiggins/Kerning). All of them were built, to varying degrees, with the help of AI. ("Vibe Coded")
 
-If you look at the repositories for these projects, you'll notice a deliberate choice in how I'm licensing them: I'm releasing them under [The Unlicense](https://unlicense.org/). No GPL copyleft clauses, no Apache patent grants, not even an MIT attribution requirement. Straight into the public domain.
+If you look at the repositories for these projects, you'll notice a deliberate choice in how I'm licensing them: I'm releasing them under [The Unlicense](https://unlicense.org/). No GPL clauses, no Apache patent grants, not even an MIT attribution requirement. Straight into the public domain.
 
 Here's why.
 
@@ -18,7 +18,7 @@ Let's be honest about how vibe-coded software comes into existence. As I wrote b
 
 The code itself? That was synthesized by models trained on decades of publicly available software, documentation, Stack Overflow answers, reddit threads, YouTube tutorials, and open-source repositories. Public code. *Our* code.
 
-Slapping a restrictive copyright or trying to gatekeep the output of a system built on the collective work of millions of developers just doesn't sit right with me. If the raw material came from everyone, the output should belong to everyone too. Releasing it under The Unlicense closes that loop. To me, that's true open source: zero strings attached, zero legal friction.
+Slapping a restrictive copyright or trying to gatekeep the output of a system built on the collective work of millions of developers just doesn't sit right with me. If the raw material came from everyone, the output should belong to everyone too. Releasing it under The Unlicense gives the software back to you. To me, that's true open source: zero strings attached, zero legal concerns.
 
 ## Built for Me, Shared With You
 
@@ -42,7 +42,7 @@ Even *ideas* are worth less than they used to be (and honestly, raw ideas were a
 
 Even if I *did* slap a restrictive license on one of these apps, trying to protect it is a bit silly when AI-assisted [clean room design](https://en.wikipedia.org/wiki/Clean-room_design) is now trivial. Historically, reverse-engineering a piece of software from scratch was hard. Really hard. Today, anyone can look at a feature list, a handful of screenshots, or a running app, describe the exact behavior to an LLM, and have a completely fresh, legally distinct reimplementation built in hours. 
 
-So I'm not even going to try and guard my utility software. I won't gatekeep it. You can have it.
+So I'm not even going to try and guard my utility software. You can have it.
 
 ## I Just Like to Share
 
