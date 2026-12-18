@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerning: Free Software to Format Books</title>
+    <meta name="description" content="A free, open-source alternative to paid formatters.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.colors.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.pumpkin.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+   
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap" rel="stylesheet">
+    
+    <script src="https://kit.fontawesome.com/c66265a3dd.js" crossorigin="anonymous"></script>
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('lightbox', () => ({
+                isOpen: false,
+                currentIndex: 0,
+                images: [],
+                init() {
+                    const imgEls = Array.from(document.querySelectorAll('article img')).filter(img => !img.closest('a'));
+                    this.images = imgEls.map((img, idx) => {
+                        img.addEventListener('click', () => this.open(idx));
+                        return {
+                            src: img.getAttribute('src'),
+                            alt: img.getAttribute('alt') || '',
+                            title: img.getAttribute('title') || img.getAttribute('alt') || ''
+                        };
+                    });
+                },
+                open(index) {
+                    this.currentIndex = index;
+                    this.isOpen = true;
+                    document.body.style.overflow = 'hidden';
+                },
+                close() {
+                    this.isOpen = false;
+                    document.body.style.overflow = '';
+                },
+                next() {
+                    if (this.images.length === 0) return;
+                    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+                },
+                prev() {
+                    if (this.images.length === 0) return;
+                    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+                },
+                get currentImage() {
+                    return this.images[this.currentIndex] || {};
+                }
+            }));
+        });
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+    
+    
+    
+    
+        
+        
+    
+
+    <div class="site-bg-pattern" style="--bg-svg-url: url('/svg/diagonal-lines.svg'); opacity: 0.10;"></div>
+
+    <header class="container">
+        <nav>
+            <ul>
+                <li>
+                    <i class="fa-solid fa-caret-right sitename-color"></i>
+                    <strong><a id="#top" href="/" class="contrast sitename-color">brendanhiggins.dev</a></strong>
+                </li>
+            </ul>
+            <ul>
+                <li><a href="/" data-tooltip="Home" data-placement="bottom" aria-label="Home"><i class="fa-solid fa-house"></i></a></li>
+                <li>
+                    <a href="#" id="random-post-btn" data-tooltip="Random Post" data-placement="bottom" aria-label="Random Post" onclick="goToRandomPost(event)">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </a>
+                </li>
+                <li><a href="/about" data-tooltip="About" data-placement="bottom" aria-label="About"><i class="fa-solid fa-circle-info"></i></a></li>
+                <li><a href="/search" data-tooltip="Search" data-placement="bottom" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container no-bottom-padding">
+        
+<article data-pagefind-body>
+    <header>
+        <h1>Kerning: Free Software to Format Books</h1>
+        <p><small>Published on Dec 17 2026</small></p>
+    </header>
+
+    <p>When I finished writing <em>The Arbiter</em>, I hit the same wall every indie author hits. The book was done. The editing was done. Now it had to actually look like a book. I tried a lot of different things, and it was painful.</p>
+<p>I wasn't happy with the process I came up with. So I looked into it a bit.</p>
+<p>Hire a professional formatting service and you are out several hundred dollars, sometimes over a thousand depending on length and complexity. Roll the dice on Fiverr and you might spend less, right up until you get back a broken PDF with weird page breaks and a bad table of contents that you have to pay someone else to fix.</p>
+<p>If you decide to do it yourself, the software options are not much better. Vellum is great, assuming you own a Mac and want to drop a couple hundred bucks. Atticus is cheaper, but it still costs money for what amounts to wrapping text in clean margins. Adobe InDesign is complete overkill built for magazine layouts, not novels. Plus, you know...Adobe. Reedsy Studio is free to a point, but you are stuck in their ecosystem.</p>
+<p>Formatting a novel should not be this hard, and this expensive. It is a set of rules. Margins, gutters, running headers, drop caps, page numbers, and clean HTML for e-readers. You should feel empowered to format your book, and make corrections down the line if you find a small typo, etc.</p>
+<p>So I built <a href="https://github.com/BrendanHiggins/Kerning">Kerning</a>.</p>
+<h2>What It Is</h2>
+<p>Kerning is a free, open-source desktop app built specifically for formatting long-form books. It runs on Electron, keeps everything local, and exports two things: press-ready PDFs for print and store-compliant EPUB 3 files for e-readers.</p>
+<p>It is licensed under The Unlicense. Public domain. No subscription, no watermarks, no upsells, and no account required.</p>
+<p>It works for paperback, hardback, EPUBC, and KDP KPFs if you convert your EPUB.</p>
+<h2>What It Does</h2>
+<ul>
+<li><strong>Real-time facing-page preview.</strong> You see your book as actual spreads (recto and verso) with proper spine binding gutters, not a single scrolling wall of text. You can also toggle a simulated e-reader view.</li>
+<li><strong>Industry-standard trim sizes.</strong> One click switches between Trade Paperback (5.5×8.5), Digest (5×8), US Trade (6×9), Mass Market, A5, and Royal.</li>
+<li><strong>Press-ready PDF export.</strong> Powered by modern CSS Paged Media. Asymmetric margins, configurable running heads (author name, chapter title, or book title), folios, and proper section breaks.</li>
+<li><strong>Store-compliant EPUB 3.</strong> Byte-exact packages with Dublin Core metadata, semantic HTML5, and NCX fallbacks for older e-readers. Easy to convert to <code>.kpf</code> with Kindle tools if you are publishing on KDP.</li>
+<li><strong>Live Markdown editor.</strong> Import an existing <code>.md</code> manuscript or write directly in the studio with live pagination updates, word counts, find and replace, and automatic curly quotes. If you wrote your novel in Microsoft Word, or Google Docs just export to markdown. If you don't know how to read/write markdown, go learn. It's not a steep learning curve.</li>
+<li><strong>Single project file.</strong> Everything lives in a <code>.kerning</code> file: your layout rules, font pairings, drop caps, table of contents settings, and linked manuscript. Back this up to your favorite cloud and its yours forever.</li>
+</ul>
+<h2>What It Is Not</h2>
+<p>Kerning is not a word processor. You should still write your book in Word, Google Docs, etc. Once the words are locked in, drop the Markdown into Kerning, pick your trim size and fonts, and hit export. I'm not your boss though, if you want to write your whole book in Markdown you certainly can, of course.</p>
+<h2>Try It</h2>
+<p>The current release will be here: <a href="https://github.com/BrendanHiggins/Kerning/releases">GitHub</a>.</p>
+<p>Keep your money for editing, a good cover, or marketing. The formatting itself should be free.</p>
+
+
+    <footer>
+        <a href="/" role="button" class="secondary outline center-button"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    </footer>
+</article>
+    </main>
+
+    <!-- Lightbox Modal Component -->
+    <div x-data="lightbox" x-show="isOpen" x-cloak @keydown.window.escape="close()" @keydown.window.left="prev()" @keydown.window.right="next()" class="lightbox-overlay" @click.self="close()">
+        <button class="lightbox-close" @click="close()" aria-label="Close">&times;</button>
+
+        <button x-show="images.length > 1" class="lightbox-nav lightbox-prev" @click="prev()" aria-label="Previous image">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="lightbox-content">
+            <img :src="currentImage.src" :alt="currentImage.alt" class="lightbox-image">
+            <div class="lightbox-caption" x-show="currentImage.title || currentImage.alt">
+                <span x-text="currentImage.title || currentImage.alt"></span>
+                <small x-show="images.length > 1" class="lightbox-counter" x-text="` (${currentIndex + 1} / ${images.length})`"></small>
+            </div>
+        </div>
+
+        <button x-show="images.length > 1" class="lightbox-nav lightbox-next" @click="next()" aria-label="Next image">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <footer class="container">
+        <hr class="hr-no-theme"/>
+        <small><em>It is not the critic who counts.</em></small>
+        <small>© 2027 brendanhiggins.dev</small>
+    </footer>
+
+    <script>
+        const ALL_POST_URLS = [
+            
+                "/posts/books/",
+            
+                "/posts/instagram-ux/",
+            
+                "/posts/kf2-serv/",
+            
+                "/posts/bjj-1/",
+            
+                "/posts/fb-lego-scams/",
+            
+                "/posts/lockpick/",
+            
+                "/posts/covid-cards/",
+            
+                "/posts/dagapeyeff/",
+            
+                "/posts/why_no_security_posts/",
+            
+                "/posts/canine-kidney-disease/",
+            
+                "/posts/oliver/",
+            
+                "/posts/apathy/",
+            
+                "/posts/staterank/",
+            
+                "/posts/bjj-2/",
+            
+                "/posts/game-dev-as-a-hobby/",
+            
+                "/posts/family-archivist/",
+            
+                "/posts/graded-cards/",
+            
+                "/posts/code-node/",
+            
+                "/posts/amazon-order-hider/",
+            
+                "/posts/blogging-11ty/",
+            
+                "/posts/youtube-channel-hider/",
+            
+                "/posts/godot-utility-addons/",
+            
+                "/posts/worse-is-better/",
+            
+                "/posts/the-arbiter/",
+            
+                "/posts/ai_and_creativity/",
+            
+                "/posts/physical-games/",
+            
+                "/posts/reflections-on-the-sandlot/",
+            
+                "/posts/certs-are-a-racket/",
+            
+                "/posts/insulting_gifts/",
+            
+                "/posts/having_everything_ruins_anything/",
+            
+                "/posts/trying_to_be_bored/",
+            
+                "/posts/unlicense-vibe-coded-apps/",
+            
+                "/posts/book-formatting/",
+            
+        ];
+
+        function goToRandomPost(e) {
+            if (e) e.preventDefault();
+            if (!ALL_POST_URLS || ALL_POST_URLS.length === 0) return;
+            const currentPath = window.location.pathname.replace(/\/$/, '');
+            const availablePosts = ALL_POST_URLS.filter(url => url.replace(/\/$/, '') !== currentPath);
+            const pool = availablePosts.length > 0 ? availablePosts : ALL_POST_URLS;
+            const randomIndex = Math.floor(Math.random() * pool.length);
+            window.location.href = pool[randomIndex];
+        }
+    </script>
+
+</body>
+</html>
